@@ -1,0 +1,86 @@
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      color: #ffd700;
+      text-align: center;
+      height: 100vh;
+    }
+
+    h1 {
+      position: relative;
+      top: 20%;
+      font-size: 1.8rem;
+      padding: 0 10px;
+      z-index: 2;
+    }
+
+    #recibirBtn {
+      position: relative;
+      top: 25%;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      background: #ffd700;
+      color: black;
+      cursor: pointer;
+      font-weight: bold;
+      z-index: 2;
+      transition: transform 0.2s;
+    }
+
+    #recibirBtn:hover {
+      transform: scale(1.1);
+    }
+
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 14px;
+      animation: float 5s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Explosión */
+    .particle {
+      position: absolute;
+      font-size: 20px;
+      color: #ffd700;
+      pointer-events: none;
+      animation: explode 0.8s forwards;
+    }
+
+    @keyframes explode {
+      from { transform: translate(0,0) scale(1); opacity: 1; }
+      to { 
+        transform: translate(var(--x), var(--y)) scale(0.5); 
+        opacity: 0; 
+      }
+    }
+
+    /* Video */
+    #videoContainer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      background: black;
+      z-index: 999;
+    }
+
+    #videoContainer video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
